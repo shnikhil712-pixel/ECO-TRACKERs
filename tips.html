@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Tips - EcoTracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Vertical Sidebar Navigation -->
+    <nav class="sidebar-nav">
+        <div class="sidebar-header">
+            <div class="nav-brand">
+                <i class="fas fa-leaf"></i>
+                <span>EcoTracker</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html" class="nav-link home-link">
+                <i class="fas fa-times"></i>
+                <span>Home</span>
+            </a></li>
+            <li><a href="calculator.html" class="nav-link">
+                <i class="fas fa-calculator"></i>
+                <span>Calculator</span>
+            </a></li>
+            <li><a href="dashboard.html" class="nav-link">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a></li>
+            <li><a href="tips.html" class="nav-link active">
+                <i class="fas fa-lightbulb"></i>
+                <span>Tips</span>
+            </a></li>
+            <li><a href="about.html" class="nav-link">
+                <i class="fas fa-info-circle"></i>
+                <span>About</span>
+            </a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="tips-section">
+            <div class="container">
+                <h1 class="page-title">Eco-Friendly Tips</h1>
+                <p class="page-subtitle">Discover practical ways to reduce your carbon footprint</p>
+                
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h3>Transportation</h3>
+                        <ul class="tip-list">
+                            <li>Use public transport or carpool when possible</li>
+                            <li>Consider biking or walking for short distances</li>
+                            <li>Maintain proper tire pressure for better fuel efficiency</li>
+                            <li>Drive smoothly and avoid rapid acceleration</li>
+                            <li>Consider electric or hybrid vehicles for your next car</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>Home Energy</h3>
+                        <ul class="tip-list">
+                            <li>Switch to LED bulbs throughout your home</li>
+                            <li>Unplug electronics when not in use</li>
+                            <li>Use a programmable thermostat</li>
+                            <li>Improve home insulation and seal drafts</li>
+                            <li>Choose renewable energy sources when available</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3>Diet & Food</h3>
+                        <ul class="tip-list">
+                            <li>Reduce meat consumption, especially red meat</li>
+                            <li>Choose locally sourced and seasonal foods</li>
+                            <li>Minimize food waste by planning meals</li>
+                            <li>Compost organic waste instead of throwing it away</li>
+                            <li>Grow your own herbs and vegetables</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <h3>Shopping & Consumption</h3>
+                        <ul class="tip-list">
+                            <li>Buy second-hand items when possible</li>
+                            <li>Choose products with minimal packaging</li>
+                            <li>Support sustainable and ethical brands</li>
+                            <li>Repair items instead of replacing them</li>
+                            <li>Borrow or rent items you use infrequently</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <h3>Water Conservation</h3>
+                        <ul class="tip-list">
+                            <li>Take shorter showers and install low-flow fixtures</li>
+                            <li>Fix leaky faucets and pipes promptly</li>
+                            <li>Collect rainwater for gardening</li>
+                            <li>Run full loads of laundry and dishes</li>
+                            <li>Use drought-resistant native plants in your garden</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <h3>Waste Reduction</h3>
+                        <ul class="tip-list">
+                            <li>Recycle paper, plastic, glass, and metal</li>
+                            <li>Use reusable bags, bottles, and containers</li>
+                            <li>Avoid single-use plastics and disposables</li>
+                            <li>Properly dispose of hazardous waste</li>
+                            <li>Participate in community recycling programs</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="action-section">
+                    <h2>Start Your Eco Journey Today</h2>
+                    <p>Small changes can make a big difference. Begin with one or two tips and gradually build eco-friendly habits.</p>
+                    <div class="action-buttons">
+                        <a href="calculator.html" class="action-btn primary">
+                            <i class="fas fa-calculator"></i>
+                            Calculate Your Footprint
+                        </a>
+                        <a href="dashboard.html" class="action-btn secondary">
+                            <i class="fas fa-chart-line"></i>
+                            Track Progress
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="navigation.js"></script>
+</body>
+</html>

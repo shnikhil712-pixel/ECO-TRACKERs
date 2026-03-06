@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Footprint Tracker - Reduce Your Environmental Impact</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Mobile Sidebar Toggle -->
+    <button class="mobile-sidebar-toggle" id="mobileSidebarToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Vertical Sidebar Navigation -->
+    <nav class="sidebar-nav" id="sidebarNav">
+        <div class="sidebar-header">
+            <div class="nav-brand">
+                <i class="fas fa-leaf"></i>
+                <span>EcoTracker</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="calculator.html" class="nav-link">
+                <i class="fas fa-calculator"></i>
+                <span>Calculator</span>
+            </a></li>
+            <li><a href="dashboard.html" class="nav-link">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a></li>
+            <li><a href="tips.html" class="nav-link">
+                <i class="fas fa-lightbulb"></i>
+                <span>Tips</span>
+            </a></li>
+            <li><a href="about.html" class="nav-link">
+                <i class="fas fa-info-circle"></i>
+                <span>About</span>
+            </a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Track Your Carbon Footprint</h1>
+                    <p class="hero-subtitle">Calculate your environmental impact and discover ways to live more sustainably</p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number" id="totalUsers">12,453</span>
+                            <span class="stat-label">Active Users</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="totalCO2Saved">2.3M</span>
+                            <span class="stat-label">kg CO₂ Saved</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="treesEquivalent">45,678</span>
+                            <span class="stat-label">Trees Equivalent</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Calculator Button -->
+                    <button class="quick-calculator-btn" id="quickCalculatorBtn">
+                        <i class="fas fa-calculator"></i>
+                        Quick Carbon Calculator
+                        <small>Calculate everything in one place</small>
+                    </button>
+                    
+                    <!-- Quick Calculator Modal -->
+                    <div class="quick-calculator-modal" id="quickCalculatorModal">
+                        <div class="modal-overlay" id="modalOverlay"></div>
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h3><i class="fas fa-calculator"></i> Quick Carbon Calculator</h3>
+                                <button class="modal-close" id="modalClose">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="modal-body">
+                                <form id="quickCarbonForm" class="quick-carbon-form">
+                                    <div class="quick-form-grid">
+                                        <!-- Transportation -->
+                                        <div class="quick-form-section">
+                                            <h4><i class="fas fa-car"></i> Transportation</h4>
+                                            <div class="quick-input-row">
+                                                <input type="number" id="quickCarMiles" placeholder="Daily miles" min="0" step="0.1">
+                                                <select id="quickCarType">
+                                                    <option value="gasoline">Gasoline</option>
+                                                    <option value="hybrid">Hybrid</option>
+                                                    <option value="electric">Electric</option>
+                                                </select>
+                                            </div>
+                                            <div class="quick-input-row">
+                                                <input type="number" id="quickPublicTransport" placeholder="Daily public transport miles" min="0" step="0.1">
+                                                <select id="quickTransportType">
+                                                    <option value="bus">Bus</option>
+                                                    <option value="train">Train</option>
+                                                    <option value="subway">Subway</option>
+                                                </select>
+                                            </div>
+                                            <div class="quick-input-row">
+                                                <input type="number" id="quickFlights" placeholder="Flights per month" min="0" step="1">
+                                                <select id="quickFlightType">
+                                                    <option value="short">Short</option>
+                                                    <option value="medium">Medium</option>
+                                                    <option value="long">Long</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <!-- Home Energy -->
+                                        <div class="quick-form-section">
+                                            <h4><i class="fas fa-home"></i> Home Energy</h4>
+                                            <div class="quick-input-row">
+                                                <input type="number" id="quickElectricity" placeholder="Monthly kWh" min="0" step="1">
+                                                <select id="quickEnergySource">
+                                                    <option value="grid">Grid Mix</option>
+                                                    <option value="renewable">Renewable</option>
+                                                    <option value="coal">Coal Heavy</option>
+                                                </select>
+                                            </div>
+                                            <div class="quick-input-row">
+                                                <input type="number" id="quickNaturalGas" placeholder="Monthly therms" min="0" step="0.1">
+                                                <input type="number" id="quickHeatingOil" placeholder="Monthly gallons" min="0" step="0.1">
+                                            </div>
+                                        </div>
+
+                                        <!-- Diet -->
+                                        <div class="quick-form-section">
+                                            <h4><i class="fas fa-utensils"></i> Diet</h4>
+                                            <div class="quick-diet-options">
+                                                <label class="quick-diet-option meat-heavy">
+                                                    <input type="radio" name="quickDiet" value="meatHeavy" checked>
+                                                    <div class="diet-option-content">
+                                                        <div class="diet-icon">🥩</div>
+                                                        <div class="diet-info">
+                                                            <span class="diet-title">Meat Heavy</span>
+                                                            <span class="diet-desc">Daily meat consumption</span>
+                                                        </div>
+                                                        <div class="diet-indicator"></div>
+                                                    </div>
+                                                </label>
+                                                <label class="quick-diet-option average">
+                                                    <input type="radio" name="quickDiet" value="average">
+                                                    <div class="diet-option-content">
+                                                        <div class="diet-icon">🍽️</div>
+                                                        <div class="diet-info">
+                                                            <span class="diet-title">Average</span>
+                                                            <span class="diet-desc">Balanced diet</span>
+                                                        </div>
+                                                        <div class="diet-indicator"></div>
+                                                    </div>
+                                                </label>
+                                                <label class="quick-diet-option vegetarian">
+                                                    <input type="radio" name="quickDiet" value="vegetarian">
+                                                    <div class="diet-option-content">
+                                                        <div class="diet-icon">🥗</div>
+                                                        <div class="diet-info">
+                                                            <span class="diet-title">Vegetarian</span>
+                                                            <span class="diet-desc">No meat or fish</span>
+                                                        </div>
+                                                        <div class="diet-indicator"></div>
+                                                    </div>
+                                                </label>
+                                                <label class="quick-diet-option vegan">
+                                                    <input type="radio" name="quickDiet" value="vegan">
+                                                    <div class="diet-option-content">
+                                                        <div class="diet-icon">🌱</div>
+                                                        <div class="diet-info">
+                                                            <span class="diet-title">Vegan</span>
+                                                            <span class="diet-desc">Plant-based only</span>
+                                                        </div>
+                                                        <div class="diet-indicator"></div>
+                                                    </div>
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <!-- Consumption -->
+                                        <div class="quick-form-section">
+                                            <h4><i class="fas fa-shopping-bag"></i> Consumption</h4>
+                                            <div class="consumption-grid">
+                                                <div class="consumption-item">
+                                                    <div class="consumption-header">
+                                                        <div class="consumption-icon">🛍️</div>
+                                                        <div class="consumption-info">
+                                                            <span class="consumption-title">Shopping</span>
+                                                            <span class="consumption-desc">Monthly goods spending</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="consumption-input-wrapper">
+                                                        <input type="number" id="quickShopping" placeholder="0" min="0" step="1" class="consumption-input">
+                                                        <span class="consumption-unit">USD</span>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="consumption-item">
+                                                    <div class="consumption-header">
+                                                        <div class="consumption-icon">💳</div>
+                                                        <div class="consumption-info">
+                                                            <span class="consumption-title">Services</span>
+                                                            <span class="consumption-desc">Monthly services spending</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="consumption-input-wrapper">
+                                                        <input type="number" id="quickServices" placeholder="0" min="0" step="1" class="consumption-input">
+                                                        <span class="consumption-unit">USD</span>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="consumption-item">
+                                                    <div class="consumption-header">
+                                                        <div class="consumption-icon">🗑️</div>
+                                                        <div class="consumption-info">
+                                                            <span class="consumption-title">Waste</span>
+                                                            <span class="consumption-desc">Weekly waste production</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="consumption-input-wrapper">
+                                                        <input type="number" id="quickWaste" placeholder="0" min="0" step="0.1" class="consumption-input">
+                                                        <span class="consumption-unit">lbs</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="quick-calculate-btn">
+                                        <i class="fas fa-calculator"></i>
+                                        Calculate My Footprint
+                                    </button>
+                                </form>
+
+                                <!-- Quick Results -->
+                                <div id="quickResults" class="quick-results" style="display: none;">
+                                    <div class="quick-result-main">
+                                        <span class="quick-result-number" id="quickTotalFootprint">0</span>
+                                        <span class="quick-result-unit">kg CO₂/month</span>
+                                    </div>
+                                    <div class="quick-result-breakdown">
+                                        <div class="quick-breakdown-item">
+                                            <i class="fas fa-car" style="color: #3b82f6;"></i>
+                                            <span>Transportation: <strong id="quickTransportValue">0</strong> kg</span>
+                                        </div>
+                                        <div class="quick-breakdown-item">
+                                            <i class="fas fa-home" style="color: #f59e0b;"></i>
+                                            <span>Home Energy: <strong id="quickEnergyValue">0</strong> kg</span>
+                                        </div>
+                                        <div class="quick-breakdown-item">
+                                            <i class="fas fa-utensils" style="color: #10b981;"></i>
+                                            <span>Diet: <strong id="quickDietValue">0</strong> kg</span>
+                                        </div>
+                                        <div class="quick-breakdown-item">
+                                            <i class="fas fa-shopping-bag" style="color: #8b5cf6;"></i>
+                                            <span>Consumption: <strong id="quickConsumptionValue">0</strong> kg</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="cta-button" onclick="scrollToSection('calculator')">
+                        Start Calculating <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="calculator" class="calculator-section">
+            <div class="container">
+                <h2 class="section-title">Calculate Your Carbon Footprint</h2>
+                <p class="section-subtitle">Enter your daily activities to get an accurate estimate</p>
+                
+                <form id="carbonForm" class="carbon-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-car"></i>
+                                Transportation
+                            </label>
+                            <div class="input-group">
+                                <input type="number" id="carMiles" placeholder="Miles driven" min="0">
+                                <select id="carType">
+                                    <option value="gasoline">Gasoline Car</option>
+                                    <option value="hybrid">Hybrid Car</option>
+                                    <option value="electric">Electric Car</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <input type="number" id="publicTransport" placeholder="Public transport miles" min="0">
+                                <select id="transportType">
+                                    <option value="bus">Bus</option>
+                                    <option value="train">Train</option>
+                                    <option value="subway">Subway</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <input type="number" id="flights" placeholder="Flights per month" min="0">
+                                <select id="flightType">
+                                    <option value="short">Short (< 3 hours)</option>
+                                    <option value="medium">Medium (3-6 hours)</option>
+                                    <option value="long">Long (> 6 hours)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-home"></i>
+                                Home Energy
+                            </label>
+                            <div class="input-group">
+                                <input type="number" id="electricity" placeholder="Monthly kWh" min="0">
+                                <select id="energySource">
+                                    <option value="grid">Grid Mix</option>
+                                    <option value="renewable">Renewable</option>
+                                    <option value="coal">Coal Heavy</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <input type="number" id="naturalGas" placeholder="Monthly therms" min="0">
+                                <span class="input-unit">Natural Gas</span>
+                            </div>
+                            <div class="input-group">
+                                <input type="number" id="heatingOil" placeholder="Monthly gallons" min="0">
+                                <span class="input-unit">Heating Oil</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-utensils"></i>
+                                Diet
+                            </label>
+                            <div class="diet-options">
+                                <label class="diet-option">
+                                    <input type="radio" name="diet" value="meatHeavy" checked>
+                                    <span>Meat Heavy</span>
+                                </label>
+                                <label class="diet-option">
+                                    <input type="radio" name="diet" value="average">
+                                    <span>Average</span>
+                                </label>
+                                <label class="diet-option">
+                                    <input type="radio" name="diet" value="vegetarian">
+                                    <span>Vegetarian</span>
+                                </label>
+                                <label class="diet-option">
+                                    <input type="radio" name="diet" value="vegan">
+                                    <span>Vegan</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-shopping-bag"></i>
+                                Consumption
+                            </label>
+                            <div class="input-group">
+                                <input type="number" id="shopping" placeholder="Monthly spending" min="0">
+                                <span class="input-unit">$ on goods</span>
+                            </div>
+                            <div class="input-group">
+                                <input type="number" id="services" placeholder="Monthly spending" min="0">
+                                <span class="input-unit">$ on services</span>
+                            </div>
+                            <div class="input-group">
+                                <input type="number" id="waste" placeholder="Weekly waste" min="0">
+                                <span class="input-unit">lbs of waste</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="calculate-btn">
+                        <i class="fas fa-calculator"></i>
+                        Calculate My Footprint
+                    </button>
+                </form>
+
+                <div id="results" class="results-section" style="display: none;">
+                    <div class="results-card">
+                        <h3>Your Carbon Footprint</h3>
+                        <div class="result-main">
+                            <span class="result-number" id="totalFootprint">0</span>
+                            <span class="result-unit">kg CO₂/month</span>
+                        </div>
+                        <div class="result-comparison">
+                            <p>Compared to average: <span id="comparisonText"></span></p>
+                            <div class="comparison-bar">
+                                <div class="comparison-fill" id="comparisonFill"></div>
+                            </div>
+                        </div>
+                        <div class="result-breakdown">
+                            <h4>Breakdown by Category</h4>
+                            <div class="breakdown-item">
+                                <span>Transportation</span>
+                                <span id="transportPercent">0%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Home Energy</span>
+                                <span id="energyPercent">0%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Diet</span>
+                                <span id="dietPercent">0%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Consumption</span>
+                                <span id="consumptionPercent">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboard" class="dashboard-section">
+            <div class="container">
+                <h2 class="section-title">Your Environmental Dashboard</h2>
+                <p class="section-subtitle">Track your progress and visualize your impact</p>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-chart-line"></i> Monthly Trend</h3>
+                        <div class="chart-container">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-chart-pie"></i> Category Breakdown</h3>
+                        <div class="chart-container">
+                            <canvas id="pieChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card full-width">
+                        <h3><i class="fas fa-chart-area"></i> Category Trends Over Time</h3>
+                        <div class="chart-container">
+                            <canvas id="categoryTrendChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-trophy"></i> Achievements</h3>
+                        <div class="achievements">
+                            <div class="achievement" id="achievement1">
+                                <i class="fas fa-medal"></i>
+                                <div>
+                                    <h4>First Step</h4>
+                                    <p>Complete your first calculation</p>
+                                </div>
+                            </div>
+                            <div class="achievement" id="achievement2">
+                                <i class="fas fa-leaf"></i>
+                                <div>
+                                    <h4>Eco Warrior</h4>
+                                    <p>Reduce footprint by 20%</p>
+                                </div>
+                            </div>
+                            <div class="achievement" id="achievement3">
+                                <i class="fas fa-globe"></i>
+                                <div>
+                                    <h4>Climate Champion</h4>
+                                    <p>30 days of tracking</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-bullseye"></i> Goals</h3>
+                        <div class="goals">
+                            <div class="goal">
+                                <div class="goal-info">
+                                    <h4>Reduce by 25%</h4>
+                                    <p>Monthly target</p>
+                                </div>
+                                <div class="goal-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="goalProgress" style="width: 0%"></div>
+                                    </div>
+                                    <span id="goalPercent">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="recommendations" class="recommendations-section">
+            <div class="container">
+                <h2 class="section-title">Personalized Recommendations</h2>
+                <p class="section-subtitle">Actionable tips to reduce your carbon footprint</p>
+                
+                <div class="recommendations-grid" id="recommendationsGrid">
+                    <!-- Recommendations will be dynamically added here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container">
+                <h2 class="section-title">About EcoTracker</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>EcoTracker is a comprehensive carbon footprint calculator designed to help individuals understand and reduce their environmental impact. Our platform uses scientifically-backed calculations to provide accurate estimates of your daily carbon emissions.</p>
+                        <p>By tracking your activities and providing personalized recommendations, we empower you to make informed decisions that contribute to a more sustainable future.</p>
+                        <div class="about-features">
+                            <div class="feature">
+                                <i class="fas fa-calculator"></i>
+                                <h4>Accurate Calculations</h4>
+                                <p>Based on EPA and IPCC data</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-chart-bar"></i>
+                                <p>Visual insights</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-lightbulb"></i>
+                                <h4>Actionable Tips</h4>
+                                <p>Personalized recommendations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script src="navigation.js"></script>
+</body>
+</html>
