@@ -713,28 +713,6 @@
                             </div>
                         </div>
                         
-                        <div class="impact-section">
-                            <h2>Our Impact</h2>
-                            <div class="impact-stats">
-                                <div class="stat-item">
-                                    <span class="stat-number">50,000+</span>
-                                    <span class="stat-label">Active Users</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-number">10M+</span>
-                                    <span class="stat-label">kg CO₂ Tracked</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-number">25%</span>
-                                    <span class="stat-label">Average Reduction</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-number">100+</span>
-                                    <span class="stat-label">Countries</span>
-                                </div>
-                            </div>
-                        </div>
-                        
                         <div class="cta-section">
                             <h2>Join the Movement</h2>
                             <p>Start your journey towards a more sustainable lifestyle today. Every small action counts towards a bigger impact.</p>
@@ -834,6 +812,92 @@
         function initializeDashboardPage() {
             // Initialize dashboard charts
             initializeCharts();
+            loadDashboardData();
+            initializeAchievements();
+            initializeGoals();
+            displayPersonalizedTips();
+        }
+        
+        function displayPersonalizedTips() {
+            const tipsContainer = document.querySelector('.dashboard-section');
+            if (!tipsContainer) return;
+            
+            const personalizedTips = JSON.parse(localStorage.getItem('personalizedTips') || '[]');
+            
+            if (personalizedTips.length > 0) {
+                // Create personalized tips section
+                const tipsSection = document.createElement('div');
+                tipsSection.className = 'dashboard-card full-width personalized-tips';
+                tipsSection.innerHTML = `
+                    <h3><i class="fas fa-lightbulb"></i> Personalized Tips for You</h3>
+                    <div class="personalized-tips-grid">
+                        ${personalizedTips.map(tip => `
+                            <div class="personalized-tip">
+                                <div class="tip-header">
+                                    <h4>${tip.category}</h4>
+                                    <span class="potential-reduction">-${tip.potentialReduction}</span>
+                                </div>
+                                <p>${tip.advice}</p>
+                                <button class="apply-tip-btn" onclick="applyTip('${tip.category}')">
+                                    <i class="fas fa-check"></i> Apply This Tip
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                // Insert after existing dashboard cards
+                const existingGrid = document.querySelector('.dashboard-grid');
+                if (existingGrid) {
+                    existingGrid.appendChild(tipsSection);
+                }
+            }
+        }
+        
+        function applyTip(category) {
+            // Navigate to relevant section with pre-filled data
+            switch(category) {
+                case 'Transportation':
+                    showPage('calculator');
+                    setTimeout(() => {
+                        const carMiles = document.getElementById('carMiles');
+                        if (carMiles) {
+                            carMiles.focus();
+                            carMiles.style.borderColor = '#10b981';
+                        }
+                    }, 500);
+                    break;
+                case 'Home Energy':
+                    showPage('calculator');
+                    setTimeout(() => {
+                        const electricity = document.getElementById('electricity');
+                        if (electricity) {
+                            electricity.focus();
+                            electricity.style.borderColor = '#10b981';
+                        }
+                    }, 500);
+                    break;
+                case 'Diet':
+                    showPage('calculator');
+                    setTimeout(() => {
+                        const dietOptions = document.querySelectorAll('input[name="diet"]');
+                        if (dietOptions.length > 0) {
+                            dietOptions[2].checked = true; // Select vegetarian
+                            dietOptions[2].parentElement.style.borderColor = '#10b981';
+                        }
+                    }, 500);
+                    break;
+                case 'Consumption':
+                    showPage('calculator');
+                    setTimeout(() => {
+                        const shopping = document.getElementById('shopping');
+                        if (shopping) {
+                            shopping.focus();
+                            shopping.style.borderColor = '#10b981';
+                        }
+                    }, 500);
+                    break;
+            }
         }
         
         function initializeTipsPage() {
@@ -991,10 +1055,50 @@
                 consumption: 0
             };
 
-            // Calculate footprint...
+            // Transportation calculations
+            const carMiles = parseFloat(document.getElementById('carMiles')?.value) || 0;
+            const carType = document.getElementById('carType')?.value || 'gasoline';
+            monthlyFootprint.transportation += carMiles * factors.transportation.car[carType] * 30;
+
+            const publicTransportMiles = parseFloat(document.getElementById('publicTransport')?.value) || 0;
+            const transportType = document.getElementById('transportType')?.value || 'bus';
+            monthlyFootprint.transportation += publicTransportMiles * factors.transportation.publicTransport[transportType] * 30;
+
+            const flights = parseFloat(document.getElementById('flights')?.value) || 0;
+            const flightType = document.getElementById('flightType')?.value || 'short';
+            monthlyFootprint.transportation += flights * factors.transportation.flights[flightType];
+
+            // Home Energy calculations
+            const electricity = parseFloat(document.getElementById('electricity')?.value) || 0;
+            const energySource = document.getElementById('energySource')?.value || 'grid';
+            monthlyFootprint.energy += electricity * factors.energy.electricity[energySource];
+
+            const naturalGas = parseFloat(document.getElementById('naturalGas')?.value) || 0;
+            monthlyFootprint.energy += naturalGas * factors.energy.naturalGas;
+
+            const heatingOil = parseFloat(document.getElementById('heatingOil')?.value) || 0;
+            monthlyFootprint.energy += heatingOil * factors.energy.heatingOil;
+
+            // Diet calculations
+            const dietType = document.querySelector('input[name="diet"]:checked')?.value || 'average';
+            monthlyFootprint.diet += factors.diet[dietType] * 30;
+
+            // Consumption calculations
+            const shopping = parseFloat(document.getElementById('shopping')?.value) || 0;
+            monthlyFootprint.consumption += shopping * factors.consumption.shopping;
+
+            const services = parseFloat(document.getElementById('services')?.value) || 0;
+            monthlyFootprint.consumption += services * factors.consumption.services;
+
+            const waste = parseFloat(document.getElementById('waste')?.value) || 0;
+            monthlyFootprint.consumption += waste * factors.consumption.waste * 4;
+
             const total = Object.values(monthlyFootprint).reduce((sum, value) => sum + value, 0);
             
             displayResults(total, monthlyFootprint);
+            saveFootprintToHistory(total, monthlyFootprint);
+            updateDashboardWithNewData(total, monthlyFootprint);
+            generatePersonalizedTips(monthlyFootprint);
         }
         
         function calculateQuickFootprint() {
@@ -1007,20 +1111,141 @@
                 consumption: 0
             };
 
-            // Calculate quick footprint...
+            // Transportation calculations
+            const carMiles = parseFloat(document.getElementById('quickCarMiles')?.value) || 0;
+            const carType = document.getElementById('quickCarType')?.value || 'gasoline';
+            monthlyFootprint.transportation += carMiles * factors.transportation.car[carType] * 30;
+
+            const publicTransportMiles = parseFloat(document.getElementById('quickPublicTransport')?.value) || 0;
+            const transportType = document.getElementById('quickTransportType')?.value || 'bus';
+            monthlyFootprint.transportation += publicTransportMiles * factors.transportation.publicTransport[transportType] * 30;
+
+            const flights = parseFloat(document.getElementById('quickFlights')?.value) || 0;
+            const flightType = document.getElementById('quickFlightType')?.value || 'short';
+            monthlyFootprint.transportation += flights * factors.transportation.flights[flightType];
+
+            // Home Energy calculations
+            const electricity = parseFloat(document.getElementById('quickElectricity')?.value) || 0;
+            const energySource = document.getElementById('quickEnergySource')?.value || 'grid';
+            monthlyFootprint.energy += electricity * factors.energy.electricity[energySource];
+
+            const naturalGas = parseFloat(document.getElementById('quickNaturalGas')?.value) || 0;
+            monthlyFootprint.energy += naturalGas * factors.energy.naturalGas;
+
+            const heatingOil = parseFloat(document.getElementById('quickHeatingOil')?.value) || 0;
+            monthlyFootprint.energy += heatingOil * factors.energy.heatingOil;
+
+            // Diet calculations
+            const dietType = document.querySelector('input[name="quickDiet"]:checked')?.value || 'average';
+            monthlyFootprint.diet += factors.diet[dietType] * 30;
+
+            // Consumption calculations
+            const shopping = parseFloat(document.getElementById('quickShopping')?.value) || 0;
+            monthlyFootprint.consumption += shopping * factors.consumption.shopping;
+
+            const services = parseFloat(document.getElementById('quickServices')?.value) || 0;
+            monthlyFootprint.consumption += services * factors.consumption.services;
+
+            const waste = parseFloat(document.getElementById('quickWaste')?.value) || 0;
+            monthlyFootprint.consumption += waste * factors.consumption.waste * 4;
+
             const total = Object.values(monthlyFootprint).reduce((sum, value) => sum + value, 0);
             
             displayQuickResults(total, monthlyFootprint);
+            saveFootprintToHistory(total, monthlyFootprint);
+            updateDashboardWithNewData(total, monthlyFootprint);
+            generatePersonalizedTips(monthlyFootprint);
+        }
+        
+        function saveFootprintToHistory(total, breakdown) {
+            const history = getFootprintHistory();
+            history.push({
+                date: new Date().toISOString(),
+                total: total,
+                breakdown: breakdown
+            });
+            
+            // Keep only last 365 days
+            const oneYearAgo = new Date();
+            oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
+            const filteredHistory = history.filter(entry => new Date(entry.date) > oneYearAgo);
+            
+            localStorage.setItem('footprintHistory', JSON.stringify(filteredHistory));
+        }
+        
+        function getFootprintHistory() {
+            const history = localStorage.getItem('footprintHistory');
+            return history ? JSON.parse(history) : [];
+        }
+        
+        function updateDashboardWithNewData(total, breakdown) {
+            // Update dashboard charts with new data
+            if (typeof initializeCharts === 'function') {
+                initializeCharts();
+            }
+        }
+        
+        function generatePersonalizedTips(breakdown) {
+            // Generate personalized tips based on footprint breakdown
+            const tips = [];
+            
+            if (breakdown.transportation > 200) {
+                tips.push({
+                    category: 'Transportation',
+                    advice: 'Consider using public transport or carpooling to reduce emissions from your daily commute.',
+                    potentialReduction: '15%'
+                });
+            }
+            
+            if (breakdown.energy > 150) {
+                tips.push({
+                    category: 'Home Energy',
+                    advice: 'Switch to LED bulbs and unplug electronics when not in use to save energy.',
+                    potentialReduction: '8%'
+                });
+            }
+            
+            if (breakdown.diet > 120) {
+                tips.push({
+                    category: 'Diet',
+                    advice: 'Reduce meat consumption and choose locally sourced foods to lower your food carbon footprint.',
+                    potentialReduction: '12%'
+                });
+            }
+            
+            if (breakdown.consumption > 100) {
+                tips.push({
+                    category: 'Consumption',
+                    advice: 'Buy second-hand items and choose products with minimal packaging.',
+                    potentialReduction: '10%'
+                });
+            }
+            
+            // Store personalized tips for dashboard
+            localStorage.setItem('personalizedTips', JSON.stringify(tips));
         }
         
         function displayResults(total, breakdown) {
             const resultsSection = document.getElementById('results');
             const totalFootprint = document.getElementById('totalFootprint');
-            
+            const transportPercent = document.getElementById('transportPercent');
+            const energyPercent = document.getElementById('energyPercent');
+            const dietPercent = document.getElementById('dietPercent');
+            const consumptionPercent = document.getElementById('consumptionPercent');
+
             if (resultsSection) {
                 resultsSection.style.display = 'block';
+                
+                // Animate total number
                 animateNumber(totalFootprint, 0, total, 1500);
                 
+                // Update percentages
+                if (transportPercent) transportPercent.textContent = ((breakdown.transportation / total) * 100).toFixed(1);
+                if (energyPercent) energyPercent.textContent = ((breakdown.energy / total) * 100).toFixed(1);
+                if (dietPercent) dietPercent.textContent = ((breakdown.diet / total) * 100).toFixed(1);
+                if (consumptionPercent) consumptionPercent.textContent = ((breakdown.consumption / total) * 100).toFixed(1);
+                
+                // Scroll to results
                 setTimeout(() => {
                     resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 }, 100);
@@ -1030,10 +1255,19 @@
         function displayQuickResults(total, breakdown) {
             const quickResults = document.getElementById('quickResults');
             const quickTotalFootprint = document.getElementById('quickTotalFootprint');
-            
+            const quickTransportValue = document.getElementById('quickTransportValue');
+            const quickEnergyValue = document.getElementById('quickEnergyValue');
+            const quickDietValue = document.getElementById('quickDietValue');
+            const quickConsumptionValue = document.getElementById('quickConsumptionValue');
+
             if (quickResults) {
                 quickResults.style.display = 'block';
                 animateNumber(quickTotalFootprint, 0, total, 1500);
+                
+                if (quickTransportValue) quickTransportValue.textContent = breakdown.transportation.toFixed(0);
+                if (quickEnergyValue) quickEnergyValue.textContent = breakdown.energy.toFixed(0);
+                if (quickDietValue) quickDietValue.textContent = breakdown.diet.toFixed(0);
+                if (quickConsumptionValue) quickConsumptionValue.textContent = breakdown.consumption.toFixed(0);
             }
         }
         
